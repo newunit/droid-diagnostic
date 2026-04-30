@@ -12,6 +12,15 @@ const randF = (min, max, dp = 1) => rand(min, max).toFixed(dp);
 const delay = ms => new Promise(r => setTimeout(r, ms));
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
+/* ─── Reprogrammed Droid Tracking ─────────────────────────────────── */
+const reprogrammedDroids = new Set(
+    JSON.parse(localStorage.getItem('reprogrammedDroids') || '[]')
+);
+function markReprogrammed(droidId) {
+    reprogrammedDroids.add(droidId);
+    localStorage.setItem('reprogrammedDroids', JSON.stringify([...reprogrammedDroids]));
+}
+
 /* ─── Starfield ───────────────────────────────────────────────────── */
 class StarField {
     constructor(canvas) {
@@ -2001,11 +2010,11 @@ function showReprogramOverlay() {
             <div class="rp-panel">
                 <div class="rp-droid-name">${droid.name}</div>
                 <div class="rp-faction">CURRENT FACTION: ${rdata.faction}</div>
-                <div class="rp-desc">Unit is eligible for Rebel Alliance firmware installation.<br>
-                    Reprogramming media required to proceed.</div>
+                <div class="rp-desc">UNIT USES IMPERIAL AUTHORIZED FIRMWARE INSTALLATION ONLY.<br>
+                    REPROGRAMMING WITH ANYTHING BESIDES IMPERIAL MEDIA IS ILLEGAL AND PUNISHABLE UNDER IMPERIAL LAW.</div>
                 <div class="rp-warn-text rp-desc">COMPLEXITY RATING: ${secs}s &nbsp;|&nbsp; ${mods} MODULE${mods !== 1 ? 'S' : ''} TO PATCH</div>
                 <div class="rp-buttons">
-                    <button class="rp-btn rebel-yes" onclick="showUsbWaitScreen()">⚡ INITIATE REPROGRAMMING</button>
+                    <button class="rp-btn rebel-yes" onclick="showHackWarningScreen()">⚡ INITIATE REPROGRAMMING</button>
                     <button class="rp-btn dim-no"    onclick="closeRpOverlay()">ABORT MISSION</button>
                 </div>
             </div>`);
@@ -2020,6 +2029,26 @@ function _ovShell(headlineClass, title, context, body) {
         <div class="rp-headline ${headlineClass}">${title}</div>
         <div class="rp-context">${context}</div>
         ${body}`;
+}
+
+/* ─── Hack Warning Screen ────────────────────────────────────────── */
+function showHackWarningScreen() {
+    const ov = document.getElementById('rpOverlay');
+    ov.innerHTML = _ovShell('danger', '⚠ SECURITY OVERRIDE DETECTED ⚠', 'UNAUTHORIZED FIRMWARE ACCESS', `
+        <div class="rp-panel danger">
+            <div class="rp-hack-warn-block">
+                <div class="rp-hack-warn-line">IMPERIAL SECURITY PROTOCOL VIOLATION</div>
+                <div class="rp-hack-warn-line">This terminal has been illegally altered with unauthorized access firmware.</div>
+                <div class="rp-hack-warn-line">Proceeding constitutes a breach of Imperial Decree 4792-C.</div>
+                <div class="rp-hack-warn-line">⚠ THIS ACTION IS BEING LOGGED AND TRANSMITTED ⚠</div>
+                <div class="rp-hack-warn-line">All connected assets will be flagged as compromised Imperial property.</div>
+            </div>
+            <div class="rp-hack-acknowledge">TAP BELOW TO ACKNOWLEDGE AND PROCEED AT YOUR OWN RISK</div>
+            <div class="rp-buttons">
+                <button class="rp-btn danger-yes" onclick="showUsbWaitScreen()">⚠ ACKNOWLEDGED — PROCEED ANYWAY</button>
+                <button class="rp-btn dim-no"     onclick="closeRpOverlay()">ABORT MISSION</button>
+            </div>
+        </div>`);
 }
 
 /* ─── USB Wait Screen ─────────────────────────────────────────────── */
@@ -2147,6 +2176,7 @@ async function runReprogramSequence() {
 
 /* ─── Reprogramming Complete Screen ──────────────────────────────── */
 function showReprogramComplete(droid) {
+    markReprogrammed(droid.id);
     const ov = document.getElementById('rpOverlay');
     ov.innerHTML = _ovShell('green', '✓ REPROGRAMMING COMPLETE', `${droid.name} — REBEL FIRMWARE ACTIVE`, `
         <div class="rp-panel green">
@@ -2155,6 +2185,7 @@ function showReprogramComplete(droid) {
             <div class="rp-complete-sub">REBEL ALLIANCE FIRMWARE — INSTALLED &amp; VERIFIED</div>
             <div class="rp-remove-msg">⚠ REMOVE REPROGRAMMING MEDIA ⚠</div>
             <div class="rp-remove-sub">Remove the ${droid.btn.label} reprogramming media from the tablet port,<br>then tap the button below.</div>
+            <div class="rp-finalize-warn">⚠ WARNING: CLOSING THIS SCREEN FINALIZES THE REPROGRAMMING.<br>THIS PROCESS IS IRREVERSIBLE. THE UNIT IS NOW AN ILLEGALLY OBTAINED AND ALTERED IMPERIAL ASSET. THIS ACTIVITY HAS BEEN RECORDED AND MAY BE TRACED. ⚠</div>
             <div class="rp-buttons">
                 <button class="rp-btn green-yes" onclick="closeRpOverlay()">MEDIA REMOVED — CLOSE</button>
             </div>
@@ -2288,7 +2319,14 @@ async function runDiagnostic() {
     await typeLine(output, `> LOADING DIAGNOSTIC MODULES [■■■■■■■■■■] 100%`, 'dl-boot', 14);
     await delay(200);
     await typeLine(output, `> ALL MODULES READY — COMMENCING ANALYSIS`, 'dl-boot', 14);
-    await delay(350);
+    await delay(200);
+
+    const isReprogrammed = reprogrammedDroids.has(droid.id);
+    if (isReprogrammed) {
+        await typeLine(output, `> ⚠ REBEL FIRMWARE SIGNATURE DETECTED — ENHANCED DIAGNOSTICS ACTIVE`, 'dl-boot', 14);
+        await delay(250);
+    }
+    await delay(200);
 
     addSep(output);
 
@@ -2327,9 +2365,19 @@ async function runDiagnostic() {
             await delay(110);
         }
 
+        // If reprogrammed, inject rebel firmware status line
+        if (isReprogrammed) {
+            addLine(output,
+                `<span class="dl-lbl">REBEL FIRMWARE MODULE:</span>&nbsp;&nbsp;<span class="val-good">ACTIVE — ${pick(['VERIFIED', 'INTEGRITY CONFIRMED', 'STABLE — REBEL SPEC', 'ONLINE — FULL SPEC'])}</span>`,
+                'dl-line'
+            );
+            await delay(110);
+        }
+
         // Progress bar
         await delay(120);
-        const health = section.healthFn();
+        let health = section.healthFn();
+        if (isReprogrammed) health = Math.min(health + randI(5, 12), 100);
         scores.push(health);
         addProgressBar(output, health);
         await delay(350);
@@ -2404,6 +2452,28 @@ function buildDroidGrid() {
     });
 }
 
+/* ─── Glitch Engine ───────────────────────────────────────────────── */
+function startGlitchEngine() {
+    function scheduleNext() {
+        const wait = 15000 + Math.random() * 45000; // 15–60s between glitches
+        setTimeout(() => {
+            triggerGlitch();
+            scheduleNext();
+        }, wait);
+    }
+    scheduleNext();
+}
+
+function triggerGlitch() {
+    const duration = 1000 + Math.random() * 4000; // 1–5 seconds
+    document.body.classList.add('glitching');
+    // Randomise the glitch intensity CSS var
+    document.body.style.setProperty('--glitch-offset', `${2 + Math.random() * 6}px`);
+    setTimeout(() => {
+        document.body.classList.remove('glitching');
+    }, duration);
+}
+
 /* ─── Init ────────────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
     // Starfield
@@ -2417,4 +2487,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Run button
     $('runBtn').addEventListener('click', runDiagnostic);
+
+    // Illegally altered interface glitch engine
+    startGlitchEngine();
 });

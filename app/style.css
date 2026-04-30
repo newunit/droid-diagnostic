@@ -1137,6 +1137,24 @@ button,
     text-shadow: var(--glow-g);
 }
 
+.rp-headline.danger {
+    color: #ff1a1a;
+    text-shadow: 0 0 24px rgba(255, 26, 26, 0.8);
+    animation: flash-danger-text 0.6s ease infinite alternate;
+}
+
+@keyframes flash-danger-text {
+    from {
+        opacity: 1;
+        text-shadow: 0 0 24px rgba(255, 26, 26, 0.8);
+    }
+
+    to {
+        opacity: 0.6;
+        text-shadow: 0 0 8px rgba(255, 26, 26, 0.3);
+    }
+}
+
 .rp-context {
     font-family: var(--f-mono);
     font-size: clamp(0.58rem, 1vw, 0.7rem);
@@ -1159,6 +1177,52 @@ button,
 .rp-panel.green {
     border-color: rgba(0, 255, 136, 0.35);
     box-shadow: var(--glow-g), inset 0 0 20px rgba(0, 255, 136, 0.03);
+}
+
+.rp-panel.danger {
+    border-color: rgba(255, 26, 26, 0.6);
+    background: rgba(255, 26, 26, 0.06);
+    box-shadow: 0 0 40px rgba(255, 26, 26, 0.15), inset 0 0 20px rgba(255, 26, 26, 0.04);
+    animation: danger-panel-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes danger-panel-pulse {
+
+    0%,
+    100% {
+        border-color: rgba(255, 26, 26, 0.6);
+        box-shadow: 0 0 40px rgba(255, 26, 26, 0.15);
+    }
+
+    50% {
+        border-color: rgba(255, 26, 26, 1.0);
+        box-shadow: 0 0 70px rgba(255, 26, 26, 0.40);
+    }
+}
+
+.rp-hack-warn-block {
+    border: 1px solid rgba(255, 26, 26, 0.4);
+    background: rgba(255, 26, 26, 0.08);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.rp-hack-warn-line {
+    font-family: var(--f-mono);
+    font-size: clamp(0.55rem, 1vw, 0.68rem);
+    color: #ff4444;
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+}
+
+.rp-hack-acknowledge {
+    font-family: var(--f-display);
+    font-size: clamp(0.55rem, 1vw, 0.68rem);
+    color: rgba(255, 26, 26, 0.7);
+    letter-spacing: 0.2em;
+    margin-bottom: 18px;
+    animation: flash-danger-text 0.7s ease infinite alternate;
 }
 
 .rp-droid-name {
@@ -1461,5 +1525,239 @@ button,
     font-size: clamp(0.55rem, 1vw, 0.65rem);
     color: var(--text-dim);
     letter-spacing: 0.12em;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
+}
+
+/* ── Danger / Hack Warning Screen ── */
+.rp-panel.danger {
+    border-color: rgba(255, 26, 26, 0.6);
+    background: rgba(255, 26, 26, 0.06);
+    box-shadow: 0 0 40px rgba(255, 26, 26, 0.15), inset 0 0 20px rgba(255, 26, 26, 0.04);
+    animation: danger-panel-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes danger-panel-pulse {
+
+    0%,
+    100% {
+        border-color: rgba(255, 26, 26, 0.6);
+        box-shadow: 0 0 40px rgba(255, 26, 26, 0.15);
+    }
+
+    50% {
+        border-color: rgba(255, 26, 26, 1.0);
+        box-shadow: 0 0 70px rgba(255, 26, 26, 0.40);
+    }
+}
+
+.rp-headline.danger {
+    color: #ff1a1a;
+    text-shadow: 0 0 24px rgba(255, 26, 26, 0.8);
+    animation: flash-danger-text 0.6s ease infinite alternate;
+}
+
+@keyframes flash-danger-text {
+    from {
+        opacity: 1;
+        text-shadow: 0 0 24px rgba(255, 26, 26, 0.8);
+    }
+
+    to {
+        opacity: 0.6;
+        text-shadow: 0 0 8px rgba(255, 26, 26, 0.3);
+    }
+}
+
+.rp-hack-warn-block {
+    border: 1px solid rgba(255, 26, 26, 0.4);
+    background: rgba(255, 26, 26, 0.08);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.rp-hack-warn-line {
+    font-family: var(--f-mono);
+    font-size: clamp(0.55rem, 1vw, 0.68rem);
+    color: #ff4444;
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+}
+
+.rp-hack-acknowledge {
+    font-family: var(--f-display);
+    font-size: clamp(0.55rem, 1vw, 0.68rem);
+    color: rgba(255, 26, 26, 0.7);
+    letter-spacing: 0.2em;
+    margin-bottom: 18px;
+    animation: flash-danger-text 0.7s ease infinite alternate;
+}
+
+.rp-btn.danger-yes {
+    background: rgba(255, 26, 26, 0.12);
+    border: 2px solid #ff1a1a;
+    color: #ff1a1a;
+    font-family: var(--f-display);
+    font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+    letter-spacing: 0.18em;
+    padding: 12px 24px;
+    cursor: pointer;
+    animation: flash-danger-btn 0.6s ease infinite alternate;
+    touch-action: manipulation;
+}
+
+.rp-btn.danger-yes:active {
+    background: rgba(255, 26, 26, 0.35);
+}
+
+@keyframes flash-danger-btn {
+    from {
+        border-color: #ff1a1a;
+        color: #ff1a1a;
+        box-shadow: 0 0 12px rgba(255, 26, 26, 0.4);
+    }
+
+    to {
+        border-color: rgba(255, 26, 26, 0.4);
+        color: rgba(255, 26, 26, 0.6);
+        box-shadow: none;
+    }
+}
+
+/* ── Finalize Warning (complete screen) ── */
+.rp-finalize-warn {
+    font-family: var(--f-mono);
+    font-size: clamp(0.52rem, 0.9vw, 0.62rem);
+    color: #ff1a1a;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    border: 1px solid rgba(255, 26, 26, 0.5);
+    background: rgba(255, 26, 26, 0.07);
+    padding: 10px 14px;
+    margin: 0 0 18px;
+    text-align: center;
+    animation: flash-danger-text 0.8s ease infinite alternate;
+}
+
+/* ── Glitch Engine ── */
+:root {
+    --glitch-offset: 4px;
+}
+
+@keyframes glitch-skew {
+    0% {
+        transform: skewX(0deg);
+    }
+
+    10% {
+        transform: skewX(-2deg);
+    }
+
+    20% {
+        transform: skewX(1.5deg);
+    }
+
+    30% {
+        transform: skewX(0deg);
+    }
+
+    50% {
+        transform: skewX(-1deg);
+    }
+
+    70% {
+        transform: skewX(2deg);
+    }
+
+    90% {
+        transform: skewX(0deg);
+    }
+
+    100% {
+        transform: skewX(-0.5deg);
+    }
+}
+
+@keyframes glitch-clip-1 {
+    0% {
+        clip-path: inset(10% 0 80% 0);
+        transform: translate(calc(-1 * var(--glitch-offset)), 0);
+    }
+
+    20% {
+        clip-path: inset(40% 0 40% 0);
+        transform: translate(var(--glitch-offset), 0);
+    }
+
+    40% {
+        clip-path: inset(70% 0 5% 0);
+        transform: translate(calc(-1 * var(--glitch-offset)), 0);
+    }
+
+    60% {
+        clip-path: inset(20% 0 60% 0);
+        transform: translate(0, 0);
+    }
+
+    80% {
+        clip-path: inset(55% 0 20% 0);
+        transform: translate(var(--glitch-offset), 0);
+    }
+
+    100% {
+        clip-path: inset(10% 0 80% 0);
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes glitch-clip-2 {
+    0% {
+        clip-path: inset(60% 0 10% 0);
+        transform: translate(var(--glitch-offset), 0);
+    }
+
+    25% {
+        clip-path: inset(25% 0 55% 0);
+        transform: translate(calc(-1 * var(--glitch-offset)), 0);
+    }
+
+    50% {
+        clip-path: inset(80% 0 5% 0);
+        transform: translate(var(--glitch-offset), 0);
+    }
+
+    75% {
+        clip-path: inset(15% 0 70% 0);
+        transform: translate(0, 0);
+    }
+
+    100% {
+        clip-path: inset(60% 0 10% 0);
+        transform: translate(calc(-1 * var(--glitch-offset)), 0);
+    }
+}
+
+body.glitching {
+    animation: glitch-skew 0.15s steps(1) infinite;
+}
+
+body.glitching::before,
+body.glitching::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: inherit;
+    mix-blend-mode: screen;
+}
+
+body.glitching::before {
+    background: rgba(0, 255, 200, 0.04);
+    animation: glitch-clip-1 0.12s steps(1) infinite;
+}
+
+body.glitching::after {
+    background: rgba(255, 0, 80, 0.04);
+    animation: glitch-clip-2 0.18s steps(1) infinite;
 }
