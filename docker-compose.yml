@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  droid-diagnostic:
+    build: .
+    container_name: droid-diagnostic-terminal
+    ports:
+      - "8080:80"
+    restart: unless-stopped

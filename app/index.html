@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DROID DIAGNOSTIC SYSTEM | TECHNICAL SERVICES DIVISION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <canvas id="starfield"></canvas>
+    <div class="scanlines"></div>
+
+    <div class="app-container">
+
+        <!-- ═══ HEADER ═══ -->
+        <header class="app-header">
+            <div class="header-side header-left">
+                <div class="status-dot blink amber"></div>
+                <div class="header-badge">GR-7TSD</div>
+                <div class="header-badge">UNIT-DMC</div>
+            </div>
+            <div class="header-center">
+                <div class="header-top-sub">TECHNICAL SERVICES DIVISION — DROID MAINTENANCE CORPS</div>
+                <h1 class="header-title">DROID DIAGNOSTIC SYSTEM</h1>
+                <div class="header-bot-sub">CLASSIFICATION: RESTRICTED &nbsp;◆&nbsp; AUTHORIZED TECHNICIANS ONLY</div>
+            </div>
+            <div class="header-side header-right">
+                <div id="clock" class="system-clock">--:--:--</div>
+                <div class="status-dot blink green"></div>
+                <div class="status-dot amber"></div>
+            </div>
+        </header>
+
+        <!-- ═══ MAIN ═══ -->
+        <main class="main-content">
+
+            <!-- LEFT: Droid Selection Panel -->
+            <aside class="droid-panel">
+                <div class="panel-header">
+                    <span class="ph-deco">◈</span> SELECT DROID UNIT <span class="ph-deco">◈</span>
+                </div>
+                <div id="droidGrid" class="droid-grid"></div>
+                <div class="panel-footer">
+                    <span id="selectedLabel">NO UNIT SELECTED</span>
+                </div>
+            </aside>
+
+            <!-- RIGHT: Diagnostic Terminal -->
+            <section class="diag-section">
+
+                <!-- Droid Info Bar -->
+                <div id="droidInfoBar" class="droid-info-bar">
+                    <div class="info-placeholder">
+                        <span class="ph-arrow">▶</span>
+                        SELECT A DROID UNIT FROM THE SELECTION PANEL TO BEGIN
+                        <span class="blink-cursor">_</span>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar">
+                    <button id="runBtn" class="run-btn" disabled>
+                        <span id="runBtnIcon" class="run-icon">▶</span>
+                        INITIATE DIAGNOSTIC SEQUENCE
+                    </button>
+                    <div id="actionStatus" class="action-status">AWAITING DROID SELECTION</div>
+                    <div class="ab-spacer"></div>
+                    <div class="ab-indicators">
+                        <div class="ab-ind">
+                            <div class="status-dot green"></div>ONLINE
+                        </div>
+                        <div class="ab-ind">
+                            <div class="status-dot blink amber"></div>STANDBY
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagnostic Output Terminal -->
+                <div id="diagnosticOutput" class="diag-output">
+                    <div class="welcome-screen">
+                        <div class="welcome-rings">
+                            <div class="w-ring"></div>
+                            <div class="w-ring r2"></div>
+                            <div class="w-ring r3"></div>
+                            <div class="w-ring-center">⚙</div>
+                        </div>
+                        <div class="welcome-title">DIAGNOSTIC TERMINAL READY</div>
+                        <div class="welcome-sub">SELECT A DROID UNIT AND PRESS [ INITIATE DIAGNOSTIC SEQUENCE ]</div>
+                        <div class="welcome-sub dim">ALL DIAGNOSTIC MODULES LOADED — SYSTEM NOMINAL</div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- ═══ FOOTER ═══ -->
+        <footer class="app-footer">
+            <div>CORUSCANT DROID SYSTEMS INC. — BUILD v7.4.2-RELEASE</div>
+            <div class="footer-warn">⚠ &nbsp; AUTHORIZED DROID TECHNICIANS ONLY &nbsp; ⚠</div>
+            <div>STANDARD GALACTIC YEAR 22 BBY — ALL RIGHTS RESERVED</div>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
